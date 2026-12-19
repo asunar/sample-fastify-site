@@ -20,8 +20,6 @@ node --test src/__tests__/users.test.ts
 
 This is a Fastify v5 REST API using **no build step** — TypeScript runs directly via Node.js 26. The project is `"type": "module"` (ESM).
 
-**Key principle:** Favor native Node.js modules over npm packages (e.g., `node:test` over jest, `node:sqlite` over an ORM, `node:util` parseArgs over commander).
-
 All application code lives under `src/`. Only project scaffolding (config, CI, hooks, `scripts/`) sits at the repository root.
 
 Paths are resolved with `import.meta.dirname`, never `process.cwd()`, so the app runs correctly from any working directory.
@@ -74,8 +72,3 @@ There is no shell-based integration suite; `npm test` is the whole story. **Know
 The objective is to validate all incoming http requests and return relevant errors when the request sends invalid body, querystring and/or headers.
 
 Ideally, would like to use zod for this. Zod should check if the payload matches the schema.
-
-
-### Workflow
-Follow the red/green/refactor (/simplify) TDD method.
-After making changes, make sure that there are no build errors/(deprecation) warnings, lint/formatting issues and all tests
